@@ -1,0 +1,29 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  username String @unique
+  password String
+  todos Todo[]
+}
+
+model Todo {
+  id Int @id @default(autoincrement())
+  task String 
+  completed Boolean @default(false)
+  userID Int
+  user User  @relation(fields: [userID], references: [id]) // meaning use userID field in todo as foreign key and connect it to ID in user
+}
+
