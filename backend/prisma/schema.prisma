@@ -17,6 +17,7 @@ model User {
   username String @unique
   password String
   todos Todo[]
+  refreshTokens RefreshToken[]
 }
 
 model Todo {
@@ -26,4 +27,15 @@ model Todo {
   userID Int
   user User  @relation(fields: [userID], references: [id]) // meaning use userID field in todo as foreign key and connect it to ID in user
 }
-
+// @@index is similar to indexes in SQL
+model RefreshToken {
+  id Int @id @default(autoincrement())
+  tokenHash String @unique
+  userID Int
+  user User @relation(fields: [userID], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+  @@index([userID])
+  @@index([expiresAt])
+}

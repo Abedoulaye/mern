@@ -1,17 +1,17 @@
 import express from "express";
-import { createNote, deleteNote, getNote, getNotes, updateNote } from "../controllers/todoControllers.ts";
+import {createTodo, deleteTodo, getTodo, getTodos, updateTodo } from "../controllers/todoControllers.ts";
 
 
 const router = express.Router();
 
-router.get('/', getNotes);
+router.get('/', getTodos);
 
-router.get('/:id', getNote);
+router.get('/:id', getTodo);
 
-router.post('/', createNote);
+router.post('/', createTodo);
 
-router.put('/:id', updateNote);
+router.put('/:id', updateTodo);
 
-router.delete('/:id', deleteNote);
+router.delete('/:id', deleteTodo);
 
 export default router

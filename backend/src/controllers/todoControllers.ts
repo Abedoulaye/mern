@@ -3,7 +3,7 @@ import prisma from "../prismaClient.ts";
 import {Prisma} from '../../generated/prisma/client.ts';
 
 
-export async function getNotes(req: Request, res: Response){
+export async function getTodos(req: Request, res: Response){
     try{    
         const todos = await prisma.todo.findMany({
             where: {
@@ -19,7 +19,7 @@ export async function getNotes(req: Request, res: Response){
     } 
 }
 
-export async function getNote(req: Request, res: Response){
+export async function getTodo(req: Request, res: Response){
     const id = Number(req.params.id); 
     if (!Number.isInteger(id)) return res.status(400).json({message: 'invalid id'});
     
@@ -42,7 +42,7 @@ export async function getNote(req: Request, res: Response){
     }
 }
 
-export async function createNote(req: Request, res: Response){
+export async function createTodo(req: Request, res: Response){
     const {task} = req.body ?? {}; // {} is shorthand for const task = req.body.task.
 
     if (typeof task !== 'string' || task.trim() === '') {
@@ -63,7 +63,7 @@ export async function createNote(req: Request, res: Response){
     } 
 }
 
-export async function updateNote(req: Request, res: Response){
+export async function updateTodo(req: Request, res: Response){
     // unlike my original proposal, this style allows the frontend to send partial updates instead of needing to send everything again
     const { task, completed } = req.body ?? {};
 
@@ -98,7 +98,7 @@ export async function updateNote(req: Request, res: Response){
     }    
 }
 
-export async function deleteNote(req: Request, res: Response){
+export async function deleteTodo(req: Request, res: Response){
     const id = Number(req.params.id);
     if (!Number.isInteger(id)) return res.status(400).json({message: 'invalid id'});
     
